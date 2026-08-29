@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stale Element Reference Demo</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e1b4b
+                );
+
+            color: white;
+        }
+
+        .container {
+            width: 650px;
+
+            padding: 35px;
+
+            background: rgba(15, 23, 42, 0.95);
+
+            border: 1px solid #334155;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 30px;
+
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+
+            margin-bottom: 30px;
+
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #111827;
+
+            border: 1px solid #334155;
+
+            border-radius: 14px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 19px;
+
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+
+            line-height: 1.6;
+
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        #replaceButton {
+            background: #6366f1;
+        }
+
+        #replaceButton:hover {
+            background: #4f46e5;
+        }
+
+        #dynamicButton {
+            background: #22c55e;
+
+            margin-top: 10px;
+        }
+
+        .status {
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            background: #020617;
+
+            border: 1px solid #334155;
+
+            color: #cbd5e1;
+
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #a5b4fc;
+
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <h1>
+        StaleElementReferenceException
+    </h1>
+
+    <p class="subtitle">
+        A simple page to demonstrate what happens
+        when an existing DOM element is replaced.
+    </p>
+
+
+    <div class="card">
+
+        <h2>
+            Step 1 — Original Element
+        </h2>
+
+        <p>
+            Selenium can locate and store this
+            button as a WebElement.
+        </p>
+
+        <button id="dynamicButton">
+            Original Button
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            Step 2 — Replace the Element
+        </h2>
+
+        <p>
+            Clicking this button completely removes
+            the original button from the DOM and
+            creates a new button.
+        </p>
+
+        <button id="replaceButton">
+            Replace DOM Element
+        </button>
+
+    </div>
+
+
+    <div class="status" id="status">
+
+        Current element:
+        <span class="highlight">
+            Original Button
+        </span>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+    document
+        .getElementById("replaceButton")
+        .addEventListener("click", function () {
+
+            /*
+             * Remove the existing button
+             * completely from the DOM.
+             */
+
+            const oldButton =
+                document.getElementById("dynamicButton");
+
+            oldButton.remove();
+
+
+            /*
+             * Create a completely NEW button.
+             */
+
+            const newButton =
+                document.createElement("button");
+
+            newButton.id = "dynamicButton";
+
+            newButton.innerText =
+                "New Button After DOM Refresh";
+
+            newButton.style.background =
+                "#f97316";
+
+            newButton.style.color =
+                "white";
+
+            newButton.style.padding =
+                "12px 20px";
+
+            newButton.style.border =
+                "none";
+
+            newButton.style.borderRadius =
+                "8px";
+
+            newButton.style.marginTop =
+                "10px";
+
+            newButton.style.cursor =
+                "pointer";
+
+
+            /*
+             * Add the new button to the card.
+             */
+
+            document
+                .querySelector(".card")
+                .appendChild(newButton);
+
+
+            /*
+             * Update status message.
+             */
+
+            document
+                .getElementById("status")
+                .innerHTML =
+
+                `Current element:
+                <span class="highlight">
+                    New Button
+                </span>
+                <br><br>
+                The original button was removed
+                and a new DOM element was created.`;
+
+        });
+
+</script>
+
+
+</body>
+
+</html>
